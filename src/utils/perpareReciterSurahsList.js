@@ -13,7 +13,7 @@ export default (reciter, chapters, chapterId) => {
       id: chapters[index].id,
       path: `https://download.quranicaudio.com/quran/${reciter.relative_path}${zeroFill(3, chapters[index].id)}.mp3`,
       title: chapters[index].name.simple,
-      artist: reciter.name,
+      artist: reciter.name || 'hello',
       songDuration: '17001',
       thumb: 'http://www.assabile.com/media/person/200x256/mishary-rashid-alafasy.png'
     };
@@ -22,6 +22,7 @@ export default (reciter, chapters, chapterId) => {
 
   return {
     chapters: reciterChapters,
-    selected_chapter: chapterId
+    selected_chapter: chapterId,
+    reciter: reciter.name
   };
 };
