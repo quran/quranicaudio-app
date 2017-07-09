@@ -211,7 +211,6 @@ class AudioPlayer extends Component {
         {this.renderVideoPlayer()}
 
         {this.renderProgressBar()}
-        {this.renderProgressBar()}
         <Text style={Styles.songTitle}>
           {this.state.songs[this.state.songIndex].title}
         </Text>
