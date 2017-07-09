@@ -12,7 +12,6 @@ import {
   PlayButton,
   ShuffleButton,
   VolumeButton,
-  DownloadButton, //eslint-disable-line
   SongSlider
 } from '../../components/PlayerButtons';
 import MusicPlayer from '../../utils/MusicPlayer';
@@ -196,9 +195,9 @@ class AudioPlayer extends Component {
   }
 
   render() {
-    if (this.state.songs < 1) {
-      return <Loader />;
-    }
+    // if (this.state.songs < 1) {
+    //   return <Loader />;
+    // }
 
     let songPercentage;
     if (this.state.songDuration !== undefined) {
@@ -206,25 +205,24 @@ class AudioPlayer extends Component {
     } else {
       songPercentage = 0;
     }
+
+    const title =
+      this.state.songs &&
+      this.state.songs[this.state.songIndex] &&
+      this.state.songs[this.state.songIndex].title;
+
     return (
       <View style={Styles.container}>
-        {this.renderVideoPlayer()}
 
+        {this.renderVideoPlayer()}
         {this.renderProgressBar()}
         <Text style={Styles.songTitle}>
-          {this.state.songs[this.state.songIndex].title}
+          {title}
         </Text>
-        <Text style={Styles.songTitle}>
+        <Text style={Styles.albumTitle}>
           {this.props.chapters.reciter}
         </Text>
-        <SongSlider
-          onSlidingStart={this.onSlidingStart}
-          onSlidingComplete={this.onSlidingComplete}
-          onValueChange={this.onSlidingChange}
-          value={songPercentage}
-          songDuration={this.state.songDuration}
-          currentTime={this.state.currentTime}
-        />
+
         <View style={Styles.controls}>
           <ShuffleButton
             shuffle={this.state.shuffle}
@@ -248,6 +246,14 @@ class AudioPlayer extends Component {
             toggleVolume={this.toggleVolume}
           />
         </View>
+        <SongSlider
+          onSlidingStart={this.onSlidingStart}
+          onSlidingComplete={this.onSlidingComplete}
+          onValueChange={this.onSlidingChange}
+          value={songPercentage}
+          songDuration={this.state.songDuration}
+          currentTime={this.state.currentTime}
+        />
       </View>
     );
   }

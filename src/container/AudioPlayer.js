@@ -1,4 +1,5 @@
 import React from 'react';
+import { Animated } from 'react-native';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import * as Actions from '../actions/index';
@@ -6,22 +7,47 @@ import styled from 'styled-components/native';
 
 import AudioP from '../components/AudioPlayer';
 import perpareReciterSurahsList from '../utils/perpareReciterSurahsList';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
-const ViewI = styled.View`
-  height: 250px;
+const View = styled.View`
+  height: ${props => props.height}px;
   width: 100%;
+  background: #000;
+  borderTopColor: #2ca4ab;
+  borderTopWidth: 5px;
+`;
+const AView = Animated.createAnimatedComponent(View);
+
+const ViewCloseIcon = styled.TouchableOpacity`
+  background: #2ca4ab;
+  width: 30px;
+  height: 30px;
+  align-self: flex-end;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  position: relative;
+  top: -3px;
 `;
 
-const Text = styled.Text`background: pink;`;
+const Chevron = styled(FontAwesome)`
+ transform: rotate(${props => props.deg});
+`;
 
 class AudioPlayer extends React.Component {
-
   render() {
-    const { chapters } = this.props;
+    const { chapters, player, actions } = this.props;
     const selection = chapters.selection;
     if (selection && selection.chapter) {
       return (
-        <ViewI>
+        <AView height={player.minimise ? '50' : '200'}>
+          <ViewCloseIcon onPress={() => actions.minimisePlayer()}>
+            <Chevron
+              name="chevron-down"
+              color="white"
+              deg={player.minimise ? '180deg' : '0deg'}
+            />
+          </ViewCloseIcon>
           <AudioP
             chapters={perpareReciterSurahsList(
               selection.reciter,
@@ -29,7 +55,7 @@ class AudioPlayer extends React.Component {
               selection.chapter
             )}
           />
-        </ViewI>
+        </AView>
       );
     }
     return false;
@@ -41,6 +67,7 @@ function mapStateToProps(state) {
     chapters: state.chapters,
     reciters: state.reciters.reciters,
     main: state.main,
+    player: state.player,
     search: state.search
   };
 }
