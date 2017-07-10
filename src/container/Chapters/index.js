@@ -1,5 +1,4 @@
 import { Component, PropTypes } from 'react';
-import { Text } from 'react-native';
 
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
@@ -35,13 +34,11 @@ export class Chapters extends Component {
     const { navigate } = navigation;
 
     const reciter = navigation.state.params.reciter;
-    debugger;
     if (chapters.length < 1) return <Loader />;
 
     return (
       <Container>
         <Search actions={actions} data={search} />
-        <Text>jhee </Text>
         <ChapterList
           chapters={chapters}
           reciter={reciter}
