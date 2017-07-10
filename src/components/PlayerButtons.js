@@ -72,25 +72,30 @@ export const ShuffleButton = props =>
     color={props.shuffle ? '#f62976' : '#fff'}
   />;
 
-export const SongSlider = props =>
-  <View style={Styles.sliderContainer}>
-    <Slider
-      onSlidingStart={props.onSlidingStart}
-      onSlidingComplete={props.onSlidingComplete}
-      onValueChange={props.onValueChange}
-      minimumTrackTintColor="#2CA4AB"
-      style={Styles.slider}
-      trackStyle={Styles.sliderTrack}
-      thumbStyle={Styles.sliderThumb}
-      value={props.value}
-    />
+export const SongSlider = (props) => {
+  const currentTime = Utils.secondTime(props.currentTime) || '00:00';
+  const durationTime = Utils.secondTime(props.songDuration) || '00:00';
+  return (
+    <View style={Styles.sliderContainer}>
+      <Slider
+        onSlidingStart={props.onSlidingStart}
+        onSlidingComplete={props.onSlidingComplete}
+        onValueChange={props.onValueChange}
+        minimumTrackTintColor="#2CA4AB"
+        style={Styles.slider}
+        trackStyle={Styles.sliderTrack}
+        thumbStyle={Styles.sliderThumb}
+        value={props.value}
+      />
 
-    <View style={Styles.timeInfo}>
-      <Text style={Styles.time}>
-        {Utils.formattedTime(props.currentTime)}
-      </Text>
-      <Text style={Styles.timeRight}>
-        - {Utils.formattedTime(props.songDuration - props.currentTime)}
-      </Text>
-    </View>
-  </View>;
+      <View style={Styles.timeInfo}>
+        <Text style={Styles.time}>
+          {currentTime}
+        </Text>
+        <Text style={Styles.timeRight}>
+          {durationTime}
+        </Text>
+      </View>
+    </View>);
+};
+
