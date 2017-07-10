@@ -48,3 +48,8 @@ export function secondTime(seconds) {
   }
   return time;
 }
+
+export const constants = {
+  defaultTime: '00:00'
+};
+

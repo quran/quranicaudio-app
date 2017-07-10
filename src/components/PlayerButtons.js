@@ -73,14 +73,14 @@ export const ShuffleButton = props =>
   />;
 
 export const SongSlider = (props) => {
-  const currentTime = Utils.secondTime(props.currentTime) || '00:00';
-  const durationTime = Utils.secondTime(props.songDuration) || '00:00';
+  const currentTime = Utils.secondTime(props.currentTime) || Utils.constants.defaultTime;
+  const durationTime = Utils.secondTime(props.songDuration) || Utils.constants.defaultTime;
   return (
     <View style={Styles.sliderContainer}>
       <Slider
-        onSlidingStart={props.onSlidingStart}
-        onSlidingComplete={props.onSlidingComplete}
-        onValueChange={props.onValueChange}
+        onSlidingStart={props.handleSlidingStart}
+        onSlidingComplete={props.handleSlidingComplete}
+        onValueChange={props.onChange}
         minimumTrackTintColor="#2CA4AB"
         style={Styles.slider}
         trackStyle={Styles.sliderTrack}

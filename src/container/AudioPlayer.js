@@ -5,18 +5,18 @@ import { bindActionCreators } from 'redux';
 import * as Actions from '../actions/index';
 import styled from 'styled-components/native';
 
-import AudioP from '../components/AudioPlayer';
+import AudioPlayer from '../components/AudioPlayer';
 import perpareReciterSurahsList from '../utils/perpareReciterSurahsList';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
 const View = styled.View`
-  height: ${props => props.height}px;
+  height: ${props => (props.minimise ? '50' : '200')}px;
   width: 100%;
   background: #000;
   borderTopColor: #2ca4ab;
   borderTopWidth: 5px;
 `;
-const AView = Animated.createAnimatedComponent(View);
+const AnimatedView = Animated.createAnimatedComponent(View);
 
 const ViewCloseIcon = styled.TouchableOpacity`
   background: #2ca4ab;
@@ -27,35 +27,35 @@ const ViewCloseIcon = styled.TouchableOpacity`
   justify-content: center;
   border-radius: 5px;
   position: relative;
-  top: -3px;
+  top: -4px;
 `;
 
 const Chevron = styled(FontAwesome)`
- transform: rotate(${props => props.deg});
+ transform: rotate(${props => (props.directionUp ? '180' : '0')}deg);
 `;
 
-class AudioPlayer extends React.Component {
+class AudioPlayerContainer extends React.Component {
   render() {
     const { chapters, player, actions } = this.props;
     const selection = chapters.selection;
     if (selection && selection.chapter) {
       return (
-        <AView height={player.minimise ? '50' : '200'}>
+        <AnimatedView minimise={player.minimise}>
           <ViewCloseIcon onPress={() => actions.minimisePlayer()}>
             <Chevron
               name="chevron-down"
               color="white"
-              deg={player.minimise ? '180deg' : '0deg'}
+              directionUp={player.minimise}
             />
           </ViewCloseIcon>
-          <AudioP
+          <AudioPlayer
             chapters={perpareReciterSurahsList(
               selection.reciter,
               chapters.chapters,
               selection.chapter
             )}
           />
-        </AView>
+        </AnimatedView>
       );
     }
     return false;
@@ -75,4 +75,6 @@ function mapStateToProps(state) {
 function mapDispatchToProps(dispatch) {
   return { actions: bindActionCreators(Actions, dispatch), dispatch };
 }
-export default connect(mapStateToProps, mapDispatchToProps)(AudioPlayer);
+export default connect(mapStateToProps, mapDispatchToProps)(
+  AudioPlayerContainer
+);
