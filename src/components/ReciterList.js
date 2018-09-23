@@ -51,7 +51,7 @@ class Reciters extends React.PureComponent {
     if (list.length < 1) {
       return (
         <NoneFound>
-          <Icon name="exclamation-triangle" size={25} /> No Reciter found.
+          <Icon name="exclamation-triangle" size={25} /> No Recitation(s) found.
         </NoneFound>
       );
     }
