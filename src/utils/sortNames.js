@@ -1,5 +1,5 @@
 
-export default (reciters, section) => {
+export default (reciters = [], section) => {
   const recitersWithLetter = reciters.map(item => ({
     ...item,
     letter: item.name.toUpperCase().charAt(0)

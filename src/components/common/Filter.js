@@ -19,7 +19,6 @@ const Container = styled.TouchableOpacity`
   shadow-opacity: 0.37;
   shadow-radius: 5.49;
   elevation: 1;
-
 `;
 
 

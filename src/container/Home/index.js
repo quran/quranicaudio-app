@@ -13,6 +13,7 @@ import ReciterList from '../../components/ReciterList';
 import Loader from '../../components/common/Loader';
 import Search from '../../components/common/Search';
 import Filter from '../../components/common/Filter';
+
 class Home extends Component {
   static navigationOptions = {
     title: 'Quranic Audio',
@@ -84,7 +85,6 @@ class Home extends Component {
       <Container style={{ height: 100 }}>
         <Search actions={actions} data={search} />
         <Filter onPress={this.toggleFilter} />
-
         <ReciterList
           reciters={filtered}
           actions={{ ...actions, navigate }}

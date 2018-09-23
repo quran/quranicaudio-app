@@ -5,6 +5,8 @@ import formatRecitersByLetter from '../utils/sortNames';
 import { FlatList } from 'react-native';
 import { ListItem } from 'native-base';
 import styled from 'styled-components/native';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+
 
 const Text = styled.Text`
   color: ${props => (props.divider ? 'white' : 'black')};
@@ -45,6 +47,15 @@ class Reciters extends React.PureComponent {
       </React.Fragment>
     );
 
+
+    if (list.length < 1) {
+      return (
+        <NoneFound>
+          <Icon name="exclamation-triangle" size={25} /> No Reciter found.
+        </NoneFound>
+      );
+    }
+
     return (
       <FlatList
         data={list}
@@ -53,5 +64,18 @@ class Reciters extends React.PureComponent {
     );
   }
 }
+
+const Icon = styled(FontAwesome)`
+  color: #2CA4AB;
+`;
+
+const NoneFound = styled.Text`
+  flex: 1;
+  font-size: 20px;
+  justify-content: center;
+  align-self: center;
+  margin-top: 50%;
+`;
+
 
 export default Reciters;
