@@ -1,6 +1,9 @@
 import { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import { Container } from 'native-base';
+
+import ModalFilterPicker from 'react-native-modal-filter-picker';
 import { bindActionCreators } from 'redux';
 import * as Actions from '../../actions/index';
 import { baseHeaderStyle } from '../../styles/variables';
@@ -9,8 +12,7 @@ import { baseHeaderStyle } from '../../styles/variables';
 import ReciterList from '../../components/ReciterList';
 import Loader from '../../components/common/Loader';
 import Search from '../../components/common/Search';
-import { Container } from 'native-base';
-
+import Filter from '../../components/common/Filter';
 class Home extends Component {
   static navigationOptions = {
     title: 'Quranic Audio',
@@ -23,8 +25,28 @@ class Home extends Component {
     navigation: PropTypes.object.isRequired
   };
 
+  constructor(props) {
+    super(props);
+
+    this.onSelectFilter = this.onSelectFilter.bind(this);
+    this.toggleFilter = this.toggleFilter.bind(this);
+  }
+
+  state = {
+    filterVisible: false,
+    section: 1,
+  }
+
   componentDidMount() {
     this.props.actions.getReciters();
+  }
+
+  onSelectFilter(section) {
+    this.setState({ section, filterVisible: false });
+  }
+
+  toggleFilter() {
+    this.setState({ filterVisible: !this.state.filterVisible });
   }
 
   render() {
@@ -38,13 +60,43 @@ class Home extends Component {
         )
         : reciters;
 
+    const options = [
+      {
+        key: 1,
+        label: 'Recitations',
+      },
+      {
+        key: 2,
+        label: 'Recitations from Haramain Taraweeh',
+      },
+      {
+        key: 3,
+        label: 'Non-Hafs Recitations',
+      },
+      {
+        key: 4,
+        label: 'Recitations with Translations',
+      }
+
+    ];
+
     return (
       <Container style={{ height: 100 }}>
         <Search actions={actions} data={search} />
+        <Filter onPress={this.toggleFilter} />
+
         <ReciterList
           reciters={filtered}
           actions={{ ...actions, navigate }}
           search={search}
+          section={this.state.section}
+        />
+        <ModalFilterPicker
+          visible={this.state.filterVisible}
+          onSelect={this.onSelectFilter}
+          onCancel={this.toggleFilter}
+          options={options}
+          showFilter={false}
         />
       </Container>
     );
