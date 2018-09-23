@@ -15,12 +15,18 @@ import Search from '../../components/common/Search';
 import Filter from '../../components/common/Filter';
 
 class Home extends Component {
-  static navigationOptions = {
-    title: 'Quranic Audio',
-    ...baseHeaderStyle,
-    gesturesEnabled: true,
+  static navigationOptions = ({ navigation }) => {
+    const { params = {} } = navigation.state;
 
-  };
+    return {
+      title: 'Quranic Audio',
+      ...baseHeaderStyle,
+      gesturesEnabled: true,
+      headerRight: (
+        <Filter onPress={params.toggleFilter} />
+      ),
+    };
+  }
 
   static propTypes = {
     navigation: PropTypes.object.isRequired
@@ -40,6 +46,10 @@ class Home extends Component {
 
   componentDidMount() {
     this.props.actions.getReciters();
+
+    this.props.navigation.setParams({
+      toggleFilter: this.toggleFilter,
+    });
   }
 
   onSelectFilter(section) {
@@ -84,7 +94,6 @@ class Home extends Component {
     return (
       <Container style={{ height: 100 }}>
         <Search actions={actions} data={search} />
-        <Filter onPress={this.toggleFilter} />
         <ReciterList
           reciters={filtered}
           actions={{ ...actions, navigate }}
