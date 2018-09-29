@@ -8,6 +8,8 @@ import { bindActionCreators } from 'redux';
 import * as Actions from '../../actions/index';
 import { baseHeaderStyle } from '../../styles/variables';
 
+import { SEARCH_FILTER_OPTIONS } from './filterOptions';
+
 // components
 import ReciterList from '../../components/ReciterList';
 import Loader from '../../components/common/Loader';
@@ -32,13 +34,6 @@ class Home extends Component {
     navigation: PropTypes.object.isRequired
   };
 
-  constructor(props) {
-    super(props);
-
-    this.onSelectFilter = this.onSelectFilter.bind(this);
-    this.toggleFilter = this.toggleFilter.bind(this);
-  }
-
   state = {
     filterVisible: false,
     section: 1,
@@ -52,11 +47,11 @@ class Home extends Component {
     });
   }
 
-  onSelectFilter(section) {
+  onSelectFilter = (section) => {
     this.setState({ section, filterVisible: false });
   }
 
-  toggleFilter() {
+  toggleFilter = () => {
     this.setState({ filterVisible: !this.state.filterVisible });
   }
 
@@ -71,26 +66,6 @@ class Home extends Component {
         )
         : reciters;
 
-    const options = [
-      {
-        key: 1,
-        label: 'Recitations',
-      },
-      {
-        key: 2,
-        label: 'Recitations from Haramain Taraweeh',
-      },
-      {
-        key: 3,
-        label: 'Non-Hafs Recitations',
-      },
-      {
-        key: 4,
-        label: 'Recitations with Translations',
-      }
-
-    ];
-
     return (
       <Container style={{ height: 100 }}>
         <Search actions={actions} data={search} />
@@ -104,7 +79,7 @@ class Home extends Component {
           visible={this.state.filterVisible}
           onSelect={this.onSelectFilter}
           onCancel={this.toggleFilter}
-          options={options}
+          options={SEARCH_FILTER_OPTIONS}
           showFilter={false}
         />
       </Container>

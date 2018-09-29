@@ -1,7 +1,7 @@
 import styled from 'styled-components/native';
 import * as Utils from '../utils/audio';
 import { Linking, FlatList } from 'react-native';
-import { Content, ListItem } from 'native-base';
+import { ListItem } from 'native-base';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
 const Duration = styled.Text`
@@ -46,7 +46,7 @@ export default (props) => {
       </NoneFound>
     );
   }
-  const ListOfChapters = (chapter) => {
+  const Chapter = (chapter) => {
     const duration =
       props.files && props.files[chapter.id]
         ? Utils.secondTime(props.files[chapter.id - 1].format.duration)
@@ -85,7 +85,7 @@ export default (props) => {
   return (
     <FlatList
       data={props.chapters}
-      renderItem={({ item }) => ListOfChapters(item)}
+      renderItem={({ item }) => Chapter(item)}
     />
   );
 };
