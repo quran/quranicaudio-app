@@ -18,4 +18,4 @@ export default (reciters = [], section) => {
   });
 };
 
-const letters = 'abcdefghijklmnopqrstuvwxyz'.toUpperCase().split(' ');
+const letters = 'abcdefghijklmnopqrstuvwxyz'.toUpperCase().split('');
