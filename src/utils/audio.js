@@ -8,13 +8,14 @@ const withLeadingZero = (amount) => {
 };
 
 export const formattedTime = (timeInSeconds) => {
-  const minutes = Math.floor(timeInSeconds / 60);
-  const seconds = timeInSeconds - minutes * 60;
-
-  if (isNaN(minutes) || isNaN(seconds)) {
+  if (typeof timeInSeconds !== 'number' || !isFinite(timeInSeconds) || timeInSeconds < 0) {
     return '';
   }
-  return (`${withLeadingZero(minutes)}:${withLeadingZero(seconds.toFixed(0))}`);
+  const roundedSeconds = Math.round(timeInSeconds);
+  const minutes = Math.floor(roundedSeconds / 60);
+  const seconds = roundedSeconds % 60;
+
+  return `${withLeadingZero(minutes)}:${withLeadingZero(seconds)}`;
 };
 
 export function findSongInCollection(id, songs) {
